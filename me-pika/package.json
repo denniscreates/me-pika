@@ -1,0 +1,14 @@
+{
+  "name": "me-pika",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Restores missing ë and ç in Albanian text, in the browser.",
+  "license": "MIT",
+  "main": "src/fixer.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

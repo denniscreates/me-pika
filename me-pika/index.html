@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>me-pika: kthe ë dhe ç në tekst</title>
+  <meta name="description" content="Ngjit tekst shqip pa ë dhe ç. Rregullohet në shfletuesin tënd.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>m<span>e</span>-pika</h1>
+    <p class="lead">Ngjite tekstin pa <b>ë</b> e <b>ç</b>. Ne ia kthejmë.</p>
+
+    <div class="panes">
+      <section>
+        <label for="input">Teksti yt</label>
+        <textarea id="input" spellcheck="false" placeholder="p.sh. Cka po ben? Eshte dite e mire per kafe."></textarea>
+      </section>
+      <section>
+        <h2 id="output-label">I rregulluar</h2>
+        <div id="output" role="region" aria-labelledby="output-label" tabindex="0"></div>
+      </section>
+    </div>
+
+    <div class="bar">
+      <p id="status" role="status"></p>
+      <button id="accept" type="button">Prano sugjerimet</button>
+      <button id="copy" type="button" class="primary">Kopjo</button>
+    </div>
+
+    <p class="legend"><mark>E gjelbër</mark> u rregullua vetë. <span class="sample">E nënvizuar</span> ka dy kuptime: kliko dhe zgjidh.</p>
+  </main>
+  <script src="src/words.js"></script>
+  <script src="src/fixer.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

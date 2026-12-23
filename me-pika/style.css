@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#eef2f0, #131917);
+  --pane: light-dark(#ffffff, #1c2422);
+  --ink: light-dark(#17211e, #e6eeeb);
+  --muted: light-dark(#52625c, #9db0a9);
+  --line: light-dark(#c5d0cb, #34423d);
+  --fixed: light-dark(#c9eed8, #1d4c36);
+  --maybe: light-dark(#b34700, #ffa463);
+  --accent: light-dark(#0b6b49, #6fd9ab);
+  --on-accent: light-dark(#ffffff, #0d1a15);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 system-ui, sans-serif; }
+main { max-width: 68rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+h1 { margin: 0; font-size: 2.75rem; line-height: 1.1; letter-spacing: -0.03em; }
+/* The two dots that turn the "e" in the logo into "ë". */
+h1 span { position: relative; }
+h1 span::before { content: "··"; position: absolute; left: 50%; top: -0.42em; transform: translateX(-50%); color: var(--maybe); letter-spacing: -0.04em; }
+.lead { margin: 0.5rem 0 1.75rem; color: var(--muted); }
+.panes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+section { display: flex; flex-direction: column; min-width: 0; }
+label, h2 { margin: 0 0 0.4rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.6; }
+textarea, #output {
+  flex: 1; width: 100%; min-height: 18rem; padding: 1rem; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--pane); color: inherit; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+textarea { resize: vertical; }
+textarea::placeholder { color: var(--muted); opacity: 1; }
+mark { background: var(--fixed); color: inherit; border-radius: 3px; }
+.maybe { all: unset; cursor: pointer; border-bottom: 2px dashed var(--maybe); }
+.maybe.chosen { border-bottom-style: solid; }
+.sample { border-bottom: 2px dashed var(--maybe); }
+:focus-visible, .maybe:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+#status { flex: 1 1 14rem; margin: 0; }
+.bar button { padding: 0.6rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.bar .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.bar button:disabled { opacity: 0.5; cursor: default; }
+.legend { color: var(--muted); font-size: 0.9375rem; }
+@media (max-width: 44rem) {
+  .panes { grid-template-columns: 1fr; }
+  textarea, #output { min-height: 11rem; }
+}
